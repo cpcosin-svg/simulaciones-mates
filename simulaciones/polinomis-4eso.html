@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ca"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Polinomis · 4t ESO</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+:root{--bg:#F3F6FB;--ink:#14213D;--mut:#5B6B8C;--card:#fff;--line:#D5DDEB;--ok:#0B8A5A;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0E1626;--ink:#E8EEF9;--mut:#9AA9C8;--card:#16223A;--line:#2A3A5C;--ok:#3DD598;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0E1626;--ink:#E8EEF9;--mut:#9AA9C8;--card:#16223A;--line:#2A3A5C;--ok:#3DD598;color-scheme:dark}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 56px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Atkinson Hyperlegible",system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--card);z-index:10}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.15;margin:0 0 .5em}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--card);border-bottom:1px solid var(--line);display:flex;gap:.25rem;overflow-x:auto;padding:.5rem 1rem}
+nav a{color:var(--ink);text-decoration:none;padding:.3rem .8rem;border-radius:99px;white-space:nowrap;font-weight:700;font-size:.9rem}
+nav a:hover,nav a:focus-visible{background:var(--bg);outline:2px solid var(--mut)}
+.w{max-width:860px;margin:0 auto;padding:0 1.2rem}
+header{padding:3rem 0 1.5rem}
+h1{font-size:clamp(3rem,10vw,5.5rem);font-weight:800;letter-spacing:-.03em;margin:0}
+header p{color:var(--mut);font-size:1.15rem;max-width:34em}
+section{margin:2.5rem 0;padding:1.6rem 1.6rem 1.8rem;background:var(--card);border:1px solid var(--line);border-left:10px solid var(--ac,#2F6FED);border-radius:6px 18px 18px 6px}
+section h2{font-size:1.9rem;color:var(--ac)}
+.eq{font-size:1.15rem;padding:.5rem .8rem;margin:.6rem 0;background:var(--bg);border-radius:8px;overflow-x:auto}
+.call{border-left:4px solid var(--ac);padding:.2rem 1rem;margin:1rem 0;background:var(--bg)}
+table.pt{width:100%;border-collapse:collapse;margin:1rem 0}
+.pt td,.pt th{padding:.5rem .6rem;border-bottom:1px solid var(--line);text-align:left}
+.pt th{color:var(--mut);font-size:.9rem}
+.pt td:first-child{color:var(--mut)}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .3rem;text-align:center}
+.fr>span:first-child{border-bottom:2px solid currentColor;padding:0 .3rem}
+.fr>span:last-child{padding:0 .3rem}
+.ru{border-collapse:collapse;margin:.4rem 0}
+.ru td{padding:.15rem .7rem;text-align:center;min-width:1.5rem}
+.ru tr:first-child td:nth-child(2),.ru tr:nth-child(2) td:first-child{border-right:2px solid currentColor}
+.ru tr:nth-child(2) td:first-child{border-right:2px solid currentColor}
+.ru tr:nth-child(3) td{border-top:2px solid currentColor}
+.ru td.r{background:var(--ac);color:#fff;border-radius:6px;font-weight:700}
+.ru td.a{color:var(--ac);font-weight:700}
+.sim{margin-top:1.2rem;padding:1rem;border:2px dashed var(--ac);border-radius:12px}
+.sim .q{font-size:1.2rem;margin:.8rem 0;min-height:2.4rem}
+.sim .s{padding:.6rem .9rem;background:var(--bg);border-radius:8px;margin-top:.6rem}
+button,select,input{font:inherit;color:var(--ink)}
+.b{background:var(--ac);color:#fff;border:0;border-radius:99px;padding:.45rem 1.1rem;font-weight:700;cursor:pointer;margin-right:.4rem}
+.b.g{background:none;color:var(--ac);border:2px solid var(--ac)}
+.b:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--mut);outline-offset:2px}
+select,input[type=number]{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:.35rem .5rem;margin-right:.5rem}
+.eqv{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:.7rem;margin:1rem 0}
+.eqv div{padding:.8rem;border:2px solid var(--line);border-radius:12px;background:var(--bg)}
+.eqv div.on{border-color:var(--ok);box-shadow:0 0 0 3px color-mix(in srgb,var(--ok) 25%,transparent)}
+.eqv b{display:block;font-size:.85rem;color:var(--mut)}
+.eqv .on b{color:var(--ok)}
+.sw{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+.sw input[type=range]{flex:1;min-width:180px;accent-color:var(--ac)}
+.ex li{margin:1rem 0;padding-bottom:.6rem;border-bottom:1px solid var(--line);font-size:1.1rem}
+.ex .sol{display:none;color:var(--ok);font-size:1rem;margin-top:.4rem}
+.ex.show .sol{display:block}
+.cfg{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.4rem .8rem;margin:1rem 0}
+.cfg label{display:flex;justify-content:space-between;align-items:center}
+.cfg input{width:3.5rem}
+footer{padding:2rem 0 3rem;color:var(--mut);font-size:.9rem}
+@media print{nav,header,section:not(#examen),footer,.cfg,.noprint{display:none!important}body{background:#fff;color:#000}section{border:0;padding:0}}
+@media (prefers-reduced-motion:no-preference){.eqv div{transition:border-color .2s,box-shadow .2s}}
+</style></head><body>
+<nav><a href="#pont">El pont</a><a href="#ops">Operacions</a><a href="#val">Valor numèric</a><a href="#res">Residu</a><a href="#fact">Factoritzar</a><a href="#mcm">mcm i MCD</a><a href="#frac">Fraccions</a><a href="#examen">Examen</a></nav>
+<div class="w">
+<header><h1>Polinomis</h1><p>Apunts de 4t d'ESO · Matemàtiques A. Tot el que ja saps de nombres enters i fraccions, ara amb la lletra <i>x</i>.</p></header>
+
+<section id="pont" style="--ac:#2F6FED"><h2>Del nombre al polinomi</h2>
+<p>Un polinomi és un nombre escrit «en base <i>x</i>»: si en <i>2x²+3x+5</i> posem <i>x</i> = 10, surt el nombre 235. Per això tot el que fem amb enters funciona igual, <b>amb una diferència</b>: en lloc de comparar la mida (<i>R &lt; D</i>), comparem el <b>grau</b>.</p>
+<table class="pt"><tr><th>Enters i fraccions</th><th>Polinomis</th></tr>
+<tr><td>12 = 3·4 (factors)</td><td>x²−1 = (x−1)(x+1)</td></tr>
+<tr><td>17 = 5·3 + 2 (residu 2 &lt; 3)</td><td>x²+x+1 = (x−2)(x+3) + 7 (grau del residu &lt; grau del divisor)</td></tr>
+<tr><td>mcd(12,18)=6 · mcm(12,18)=36</td><td>MCD(x²−1, x²−x) = x−1</td></tr>
+<tr><td>6/8 = 3/4 (simplificar)</td><td>(x²−x)/(x²+x) = (x−1)/(x+1)</td></tr>
+<tr><td>«primer»: només es factoritza en 1·ell mateix</td><td>«irreductible»: x+3, x²+1…</td></tr></table>
+<div class="call">La idea clau: <b>factoritzar</b> és la ferramenta de tot. Amb factors es calculen MCD i mcm, es simplifiquen fraccions i es resolen equacions.</div></section>
+
+<section id="ops" style="--ac:#E8590C"><h2>Operacions bàsiques</h2>
+<p><b>Sumar i restar:</b> només s'ajunten els termes semblants (mateixa potència de <i>x</i>), com unitats amb unitats i desenes amb desenes, però sense «portar-ne».</p>
+<p><b>Multiplicar:</b> propietat distributiva, cada terme per cada terme, com 23·14 en columnes. El grau del producte és la suma dels graus.</p>
+<p><b>Dividir:</b> com 17 : 5, busquem <i>Q</i> i <i>R</i> tals que <div class="eq"><i>P</i>(x) = <i>D</i>(x)·<i>Q</i>(x) + <i>R</i>(x), amb grau(<i>R</i>) &lt; grau(<i>D</i>)</div></p>
+<div class="sim" data-k="sum,prod,div"></div></section>
+
+<section id="val" style="--ac:#C2255C"><h2>Valor numèric</h2>
+<p>El valor numèric de <i>P</i> en <i>x</i> = <i>a</i> és el nombre <i>P</i>(a) que s'obté en substituir <i>x</i> per <i>a</i>. Posa els negatius <b>entre parèntesis</b>: (−3)² = 9, però −3² = −9.</p>
+<div class="sim" data-k="val"></div></section>
+
+<section id="res" style="--ac:#7B2CBF"><h2>El residu és el valor numèric</h2>
+<p>Dividim <i>P</i> entre <i>x</i>−<i>a</i>. El residu té grau menor que 1, o siga, és un nombre <i>R</i>:</p>
+<div class="eq"><i>P</i>(x) = (x−a)·<i>Q</i>(x) + <i>R</i></div>
+<p>Si posem <i>x</i> = <i>a</i>, el parèntesi val 0 i desapareix: <b><i>P</i>(a) = <i>R</i></b>. Aquest és el <b>teorema del residu</b>, i la <b>regla de Ruffini</b> és la manera ràpida de calcular <i>Q</i> i <i>R</i>.</p>
+<div class="call">Quatre idees que són la mateixa:
+<ol><li><i>P</i>(a) = 0 (el valor numèric és zero)</li><li><i>a</i> és solució de l'equació <i>P</i>(x) = 0</li><li>el residu de <i>P</i> : (x−a) és 0</li><li><i>P</i>(x) = (x−a)·<i>Q</i>(x): (x−a) és un factor</li></ol></div>
+<p>Prova-ho: mou <i>a</i> i observa que les quatre caselles s'il·luminen <b>alhora</b>.</p>
+<div class="sim" id="eqw"><button class="b g" id="np">Nou polinomi</button><div class="eq" id="pw"></div>
+<div class="sw"><label for="sl">a = <b id="av"></b></label><input type="range" id="sl" min="-5" max="5" value="0"></div>
+<div class="eqv" id="ev"></div><div id="rt"></div></div>
+<h3 style="margin-top:1.5rem">Practica Ruffini</h3><div class="sim" data-k="ruf"></div></section>
+
+<section id="fact" style="--ac:#0A9396"><h2>Factor comú, notables i factorització</h2>
+<p>Factoritzar polinomis és com descompondre 60 = 2²·3·5. Segueix sempre aquest ordre:</p>
+<ol><li><b>Factor comú:</b> <i>6x³−9x²+3x = 3x(2x²−3x+1)</i></li>
+<li><b>Identitats notables:</b> (a+b)² = a²+2ab+b² · (a−b)² = a²−2ab+b² · (a+b)(a−b) = a²−b²</li>
+<li><b>Ruffini:</b> prova els divisors del terme independent <i>a</i>; si <i>P</i>(a) = 0, ja tens el factor (x−a).</li>
+<li><b>Grau 2:</b> resol <i>ax²+bx+c</i> = 0 i escriu <i>a</i>(x−x₁)(x−x₂).</li></ol>
+<div class="sim" data-k="fc,not,fact"></div></section>
+
+<section id="mcm" style="--ac:#B7791F"><h2>mcm i MCD de polinomis</h2>
+<p>Igual que 12 = 2²·3 i 18 = 2·3² donen MCD = 6 i mcm = 36: <b>factoritza</b>, i agafa</p>
+<ul><li><b>MCD:</b> els factors <u>comuns</u> amb l'exponent <u>menor</u></li><li><b>mcm:</b> tots els factors (comuns i no comuns) amb l'exponent <u>major</u></li></ul>
+<div class="sim" data-k="mcd"></div></section>
+
+<section id="frac" style="--ac:#1E7F4F"><h2>Fraccions algebraiques</h2>
+<p>Són quocients de polinomis i les regles són les de les fraccions numèriques:</p>
+<ul><li><b>Simplificar:</b> factoritza i treu factors comuns. <b>No es poden simplificar termes</b>: (x+2)/(x+3) ≠ 2/3.</li>
+<li><b>Sumar i restar:</b> denominador comú (el mcm), després els numeradors.</li>
+<li><b>Multiplicar:</b> numeradors per numeradors, denominadors per denominadors. <b>Dividir:</b> multiplica per la inversa.</li></ul>
+<div class="sim" data-k="simp,fsum,fmul"></div></section>
+
+<section id="examen" style="--ac:#14213D"><h2>Generador d'exàmens</h2>
+<div class="noprint"><p>Tria quants exercicis vols de cada tipus. Per imprimir, usa Exporta → PDF de l'artefacte.</p><div class="cfg" id="cfg"></div>
+<button class="b" id="gx" style="--ac:#2F6FED">Genera l'examen</button><label><input type="checkbox" id="ss"> Mostra solucions</label></div>
+<div id="exo"></div></section>
+<footer>Primera versió. Cada vegada que cliques «Nou exercici» s'inventa un exercici diferent.</footer></div>
+<script>
+const M='−',ri=(a,b)=>Math.floor(Math.random()*(b-a+1))+a,nz=(a,b)=>{let v;do v=ri(a,b);while(!v);return v},pick=a=>a[ri(0,a.length-1)];
+const mul=(p,q)=>{const r=Array(p.length+q.length-1).fill(0);p.forEach((a,i)=>q.forEach((b,j)=>r[i+j]+=a*b));return r};
+const add=(p,q,s=1)=>{const r=[];for(let i=0;i<Math.max(p.length,q.length);i++)r.push((p[i]||0)+s*(q[i]||0));return r};
+const ev=(p,a)=>p.reduceRight((s,c)=>s*a+c,0);
+const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
+function f(p){let o='';for(let i=p.length-1;i>=0;i--){const c=p[i];if(!c)continue;const a=Math.abs(c),t=i?(a==1?'':a)+'x'+(i>1?'<sup>'+i+'</sup>':''):a;o+=o?(c<0?' '+M+' ':' + ')+t:(c<0?M:'')+t}return o||'0'}
+const lin=k=>'(x'+(k<0?M+(-k):k>0?'+'+k:'')+')',prod=ks=>ks.map(lin).join(''),fk=ks=>ks.reduce((p,k)=>mul(p,[k,1]),[1]);
+const fr=(n,d)=>`<span class="fr"><span>${n}</span><span>${d}</span></span>`;
+const rp=n=>{const p=Array.from({length:n+1},()=>ri(-5,5));p[n]=nz(-4,4);return p};
+const dist=(n)=>{let a;do a=Array.from({length:n},()=>nz(-4,4));while(new Set(a).size<n);return a};
+function ruf(p,a){const c=[...p].reverse(),b=[c[0]],m=[];for(let i=1;i<c.length;i++){m.push(a*b[i-1]);b.push(c[i]+a*b[i-1])}
+const r=b.pop(),td=(v,k='')=>`<td class="${k}">${v}</td>`;
+return{r,q:[...b].reverse(),h:`<table class="ru"><tr><td></td>${c.map(v=>td(v)).join('')}</tr><tr><td class="a">${a}</td><td></td>${m.map(v=>td(v)).join('')}</tr><tr><td></td>${b.map(v=>td(v)).join('')}${td(r,'r')}</tr></table>`}}
+const sub=(p,a)=>'P('+a+') = '+p.map((c,i)=>i?`(${c})·(${a})${i>1?'<sup>'+i+'</sup>':''}`:`(${c})`).reverse().join(' + ');
+const G={
+sum:['Suma i resta',()=>{const P=rp(ri(2,3)),Q=rp(ri(2,3)),s=pick([1,-1]);return{q:`(${f(P)}) ${s>0?'+':M} (${f(Q)})`,a:'= '+f(add(P,Q,s))}}],
+prod:['Producte',()=>{const P=rp(2),Q=Array.from({length:ri(2,3)},()=>nz(-4,4));return{q:`(${f(P)})·(${f(Q)})`,a:'= '+f(mul(P,Q))}}],
+div:['Divisió (quocient i residu)',()=>{const D=[nz(-4,4),nz(-3,3),1],Q=[ri(-4,4),nz(-3,3)],R=[ri(-3,3),ri(-3,3)],P=add(mul(D,Q),R);return{q:`Divideix (${f(P)}) entre (${f(D)})`,a:`Quocient: <b>${f(Q)}</b> · Residu: <b>${f(R)}</b><br>Comprovació: D·Q + R = P`}}],
+val:['Valor numèric',()=>{const P=rp(3),a=nz(-3,3);return{q:`Calcula P(${a}) si P(x) = ${f(P)}`,a:`${sub(P,a)}<br>= <b>${ev(P,a)}</b>`}}],
+ruf:['Ruffini i residu',()=>{const P=rp(3),a=nz(-3,3),u=ruf(P,a);return{q:`Aplica Ruffini: (${f(P)}) : (x${a<0?'+'+-a:M+a})`,a:`${u.h}Quocient: <b>${f(u.q)}</b> · Residu: <b>${u.r}</b> = P(${a})${u.r?'':'<br>Residu 0 ⇒ '+lin(-a)+' és factor i '+a+' és arrel'}`}}],
+fc:['Factor comú',()=>{let Q;do Q=Array.from({length:ri(2,3)},()=>nz(-4,4));while(Q.reduce(gcd)>1);const k=pick([2,3,4,5,6]),m=ri(0,2),P=mul(Q,[...Array(m).fill(0),k]);return{q:`Treu factor comú: ${f(P)}`,a:`= <b>${k}${m?'x'+(m>1?'<sup>'+m+'</sup>':''):''}(${f(Q)})</b>`}}],
+not:['Identitats notables',()=>{const a=ri(1,3),b=ri(1,5),t=pick(['+','-','d']),L=t=='d'?[b,a]:[t=='+'?b:-b,a];const P=t=='d'?[-b*b,0,a*a]:mul(L,L),F=t=='d'?`(${f([b,a])})(${f([-b,a])})`:`(${f(L)})<sup>2</sup>`;return Math.random()<.5?{q:`Factoritza: ${f(P)}`,a:'= <b>'+F+'</b>'}:{q:`Desenvolupa: ${F}`,a:'= <b>'+f(P)+'</b>'}}],
+fact:['Factorització (Ruffini)',()=>{const R=dist(pick([2,3]));return{q:`Factoritza: ${f(fk(R.map(r=>-r)))}`,a:`Arrels: x = ${R.join(', ')}<br>= <b>${prod(R.map(r=>-r))}</b>`}}],
+mcd:['mcm i MCD',()=>{const[a,b,c]=dist(3);return{q:`Calcula MCD i mcm de ${f(fk([a,b]))} i ${f(fk([a,c]))}`,a:`${prod([a,b])} i ${prod([a,c])}<br>MCD = <b>${lin(a)}</b> · mcm = <b>${prod([a,b,c])}</b>`}}],
+simp:['Simplificar fracció',()=>{const[a,b,c]=dist(3);return{q:fr(f(fk([a,b])),f(fk([a,c]))),a:`${fr(prod([a,b]),prod([a,c]))} = <b>${fr(lin(b),lin(c))}</b> (x ≠ ${-a}, ${-c})`}}],
+fsum:['Sumar fraccions',()=>{const[a,b]=dist(2),k=nz(-3,3),m=nz(-3,3);const N=f([k*b+m*a,k+m]);return{q:`${fr(k,lin(a))} + ${fr(m,lin(b))}`,a:`mcm = ${prod([a,b])}<br>= ${fr(k+'·'+lin(b)+' + '+m+'·'+lin(a),prod([a,b]))} = <b>${fr(N,prod([a,b]))}</b>`}}],
+fmul:['Multiplicar fraccions',()=>{const[a,b,c,d]=dist(4);return{q:`${fr(lin(a),f(fk([b,c])))} · ${fr(lin(c),lin(d))}`,a:`${fr(lin(a),prod([b,c]))} · ${fr(lin(c),lin(d))} = <b>${fr(lin(a),prod([b,d]))}</b>`}}]};
+document.querySelectorAll('.sim[data-k]').forEach(el=>{const ks=el.dataset.k.split(',');
+el.innerHTML=(ks.length>1?'<select aria-label="Tipus">'+ks.map(k=>`<option value="${k}">${G[k][0]}</option>`).join('')+'</select>':'')+'<button class="b">Nou exercici</button><div class="q"></div><button class="b g">Mostra la solució</button><div class="s" hidden></div>';
+const sel=el.querySelector('select'),[nb,sb]=el.querySelectorAll('button'),q=el.querySelector('.q'),s=el.querySelector('.s');
+const gen=()=>{const e=G[sel?sel.value:ks[0]][1]();q.innerHTML=e.q;s.innerHTML=e.a;s.hidden=true;sb.textContent='Mostra la solució'};
+nb.onclick=gen;if(sel)sel.onchange=gen;sb.onclick=()=>{s.hidden=!s.hidden;sb.textContent=s.hidden?'Mostra la solució':'Amaga la solució'};gen()});
+// equivalències
+let RT,PP;const sl=document.getElementById('sl');
+function newP(){RT=dist(3);PP=fk(RT.map(r=>-r));draw()}
+function draw(){const a=+sl.value,v=ev(PP,a),u=ruf(PP,a),z=v==0;document.getElementById('av').textContent=a;
+document.getElementById('pw').innerHTML='P(x) = '+f(PP);
+document.getElementById('ev').innerHTML=[['Valor numèric','P('+a+') = '+v],['Solució de P(x) = 0',z?'Sí, x = '+a:'No'],['Residu de P : (x'+(a<0?'+'+-a:M+a)+')','R = '+u.r],['Factor (x'+(a<0?'+'+-a:M+a)+')',z?'Sí':'No']].map(x=>`<div class="${z?'on':''}"><b>${x[0]}</b>${x[1]}</div>`).join('');
+document.getElementById('rt').innerHTML=u.h+(z?'P(x) = '+lin(-a)+'·('+f(u.q)+')':'')}
+sl.oninput=draw;document.getElementById('np').onclick=newP;newP();
+// examen
+const cfg=document.getElementById('cfg');cfg.innerHTML=Object.keys(G).map(k=>`<label>${G[k][0]}<input type="number" min="0" max="6" value="${['sum','prod','val','ruf','fact','mcd','simp'].includes(k)?1:0}" data-k="${k}"></label>`).join('');
+document.getElementById('gx').onclick=()=>{let li='';cfg.querySelectorAll('input').forEach(i=>{for(let n=0;n<+i.value;n++){const e=G[i.dataset.k][1]();li+=`<li>${e.q}<div class="sol">${e.a}</div></li>`}});
+document.getElementById('exo').innerHTML=li?`<h3>Examen de polinomis · 4t ESO Matemàtiques A</h3><p>Nom: ______________________ Data: __________ Grup: ______</p><ol class="ex${document.getElementById('ss').checked?' show':''}">${li}</ol>`:'<p>Tria almenys un exercici.</p>'};
+document.getElementById('ss').onchange=e=>{const o=document.querySelector('#exo .ex');if(o)o.classList.toggle('show',e.target.checked)};
+</script></body></html>
