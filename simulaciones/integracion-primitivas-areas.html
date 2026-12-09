@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Integrales · 2º Bachillerato</title>
+<meta name="claude:search" content="Colección interactiva de ejercicios de integración para 2º de Bachillerato científico: primitivas (inmediatas, cambio de variable, partes, racionales), cálculo de áreas con gráfica y selector de ejercicios tipo EBAU con generador de exámenes.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f7fb;--panel:#fff;--ink:#16233b;--mu:#566480;--line:#d3dcea;--ac:#2f5bd8;--och:#e0a100;--on:#fff;--cm:#0b7d62;--rd:#c0392b}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1626;--panel:#172138;--ink:#e8eefb;--mu:#9fb0cf;--line:#26355a;--ac:#8aa9ff;--och:#f2c04a;--on:#0f1626;--cm:#4fd1a8;--rd:#ff8a80}}
+:root[data-theme="dark"]{--bg:#0f1626;--panel:#172138;--ink:#e8eefb;--mu:#9fb0cf;--line:#26355a;--ac:#8aa9ff;--och:#f2c04a;--on:#0f1626;--cm:#4fd1a8;--rd:#ff8a80}
+*{box-sizing:border-box}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.5 "Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:28px 28px;background-position:-1px -1px}
+.wrap{max-width:1000px;margin:0 auto;padding:30px 18px 56px}
+a.back{display:inline-block;background:var(--bg);color:var(--ac);font-size:.95rem;margin-bottom:10px;padding-right:8px}
+h1{font-size:clamp(1.9rem,5.2vw,3rem);line-height:1.08;letter-spacing:-.02em;margin:0 0 10px;font-weight:700;background:var(--bg);display:inline;padding:2px 8px 2px 0;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.lead{max-width:60ch;margin:14px 0 22px;color:var(--mu);font-size:1.08rem}.lead span{background:var(--bg);box-decoration-break:clone;-webkit-box-decoration-break:clone}
+button,select,input{font:inherit}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.tb,.ch{font-size:.95rem;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:7px 13px;border-radius:4px;cursor:pointer}
+.tb:hover,.ch:hover{border-color:var(--ac)}
+.tb.on,.ch.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tb:focus-visible,.ch:focus-visible,.btn:focus-visible,input:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px;margin-bottom:12px}
+.card p{margin:.4em 0}
+.big{font-size:1.45rem;text-align:center;padding:14px;background:var(--bg);border:1px solid var(--line);border-radius:4px;margin:10px 0}
+.btn{background:var(--ac);color:var(--on);border:1px solid var(--ac);padding:8px 15px;border-radius:4px;cursor:pointer;margin:2px;font-weight:700}
+.btn.g{background:var(--panel);color:var(--ink);border-color:var(--line)}.btn.g:hover{border-color:var(--ac)}
+input[type=text]{width:100%;padding:9px;border:1px solid var(--line);border-radius:4px;background:var(--panel);color:var(--ink)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row>*{flex:1 1 120px}
+.msg{margin-top:8px;font-weight:700}.ok{color:var(--cm)}.no{color:var(--rd)}
+canvas{width:100%;border-radius:4px;background:var(--panel);border:1px solid var(--line)}
+.mu{color:var(--mu);font-size:.92rem}.sec{display:none}.sec.on{display:block}
+.ex{display:flex;gap:8px;align-items:flex-start;border-bottom:1px solid var(--line);padding:8px 0}.ex input{margin-top:6px}
+.q{padding:10px 0;border-bottom:1px dashed var(--line)}
+footer{margin-top:26px;padding-top:12px;border-top:1px solid var(--line);color:var(--mu);font-size:.9rem}footer span{background:var(--bg)}
+@media print{header,nav,.noprint,a.back,footer{display:none!important}body{background:#fff;color:#000}.card{border:0}}
+</style><script>window.MathJax={tex:{inlineMath:[['\\(','\\)']]},svg:{fontCache:'global'}}</script><script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js"></script></head><body>
+<div class="wrap">
+<a class="back noprint" href="../index.html">← Simulaciones de matemáticas</a><br>
+<h1>Primitivas y áreas</h1>
+<p class="lead noprint"><span>Cuatro tipos de primitivas con corrección automática, cálculo de áreas con gráfica y ejercicios tipo EBAU para generar exámenes de cuatro preguntas. 2º de Bachillerato.</span></p>
+<nav class="noprint"><button class="tb on" data-s="p">Primitivas</button><button class="tb" data-s="a">Áreas</button><button class="tb" data-s="e">EBAU y exámenes</button></nav>
+
+<section id="p" class="sec on">
+<div class="row noprint" id="ptabs" style="margin-bottom:8px"></div>
+<div class="card"><div id="pexp"></div></div>
+<div class="card"><div class="mu">Calcula una primitiva:</div><div class="big" id="pex"></div>
+<input type="text" id="pin" placeholder="F(x) = …  (ej: x^2/2*ln(x) - x^2/4, e^(2x)/2, atan(x))">
+<div class="mu">Se comprueba derivando numéricamente tu respuesta: vale cualquier constante C y cualquier forma equivalente. Escribe ln(…) para ln|…|.</div>
+<button class="btn" id="pchk">Comprobar</button><button class="btn g" id="psol">Ver solución</button><button class="btn g" id="pnew">Otro ejercicio</button>
+<div class="msg" id="pmsg"></div></div>
+</section>
+
+<section id="a" class="sec">
+<div class="card"><b>Área con integrales</b>
+<p class="mu">① Si \(f\ge0\) en \([a,b]\): \(A=\int_a^b f\,dx\). ② Si \(f\) cambia de signo: se buscan las raíces y se suman los valores absolutos de cada trozo (\(\int\) con signo \(\ne\) área). ③ Entre dos curvas: \(A=\int_a^b|f-g|\,dx\), partiendo en los puntos de corte. Deja a y b vacíos y se usarán los cortes de f y g.</p>
+<div id="pre" class="row noprint" style="margin-bottom:8px"></div>
+<div class="row"><div>f(x)<input type="text" id="af"></div><div>g(x) (vacío = 0)<input type="text" id="ag"></div><div>a<input type="text" id="aa"></div><div>b<input type="text" id="ab"></div></div>
+<button class="btn" id="acal" style="margin-top:8px">Calcular y dibujar</button>
+<canvas id="cv" width="800" height="360"></canvas><div id="ares" class="msg"></div></div>
+</section>
+
+<section id="e" class="sec">
+<div class="card noprint"><b>Selector de ejercicios (cálculo integral)</b>
+<div class="row" id="ech" style="margin:8px 0"></div>
+<div id="elist"></div>
+<button class="btn" id="egen">Generar examen de 4 preguntas</button>
+<span class="mu">Usa los marcados (o todos los del filtro si no marcas ninguno).</span></div>
+<div class="card" id="exam" style="display:none"></div>
+<button class="btn g noprint" id="eprint" style="display:none" onclick="">Imprimir: usa Exportar → PDF de la página</button>
+</section>
+<footer><span>Material de aula de Matemáticas · CC BY-NC-SA 4.0</span></footer>
+</div>
+<script>
+const $=s=>document.querySelector(s),r=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[r(0,a.length-1)];
+function P(s){s=s.toLowerCase().replace(/,/g,'.').replace(/[−–]/g,'-').replace(/[·×]/g,'*').replace(/²/g,'^2').replace(/³/g,'^3').replace(/\s+/g,' ');s=s.split('=').pop();
+s=s.replace(/\s*[+-]\s*[ck]\s*$/,'').replace(/ln\|([^|]+)\|/g,'ln($1)').replace(/arcsen|arcsin|arctg|arctan/g,'atan').replace(/\bsen\b/g,'sin').replace(/\btg\b/g,'tan').replace(/\blog\b/g,'ln').replace(/exp\(/g,'e^(');
+for(let i=0;i<4;i++)s=s.replace(/(?:sqrt|√)\(([^()]*)\)/g,'(($1)^0.5)');return P0(s)}
+function P0(s){try{s=s.replace(/\bpi\b/g,'(3.141592653589793)').replace(/arctan|atan/g,'A').replace(/sin/g,'S').replace(/cos/g,'C').replace(/tan/g,'T').replace(/ln/g,'L').replace(/\be\b/g,'E').replace(/\^/g,'**').replace(/(^|\()-/g,(m,a)=>a+'0-').replace(/([\dxE)])\s*(?=[xSCTALE(])/g,'$1*');
+const F=new Function('x','S','C','T','A','L','E','return ('+s+')');const f=x=>F(x,Math.sin,Math.cos,Math.tan,Math.atan,v=>Math.log(Math.abs(v)),Math.E);f(1);return f}catch(e){return null}}
+const pr=s=>s.replace(/\^\(([^()]*)\)/g,'<sup>$1</sup>').replace(/\^(-?\d+)/g,'<sup>$1</sup>').replace(/\*/g,'·').replace(/atan/g,'arctan');
+function mj(el,n=40){const m=window.MathJax;if(m&&m.typesetPromise)m.typesetPromise([el]);else if(n)setTimeout(()=>mj(el,n-1),250)}
+const bal=(s,i)=>{let d=0;for(let k=i;k<s.length;k++){if(s[k]=='(')d++;if(s[k]==')'&&--d==0)return k}return -1};
+const balB=(s,i)=>{let d=0;for(let k=i;k>=0;k--){if(s[k]==')')d++;if(s[k]=='('&&--d==0)return k}return -1};
+const un=s=>s[0]=='('&&bal(s,0)==s.length-1?s.slice(1,-1):s;
+function tex(s){let i;while((i=s.lastIndexOf('/'))>=0){
+const tokB=k=>{if(s[k]==')'){let b=balB(s,k);while(b>0&&/[a-z]/i.test(s[b-1]))b--;if(b>0&&s[b-1]=='^')b=tokB(b-2);return b}let b=k;while(b>=0&&/[\w.]/.test(s[b]))b--;b++;if(b>0&&s[b-1]=='^')return tokB(b-2);return b};
+const tokF=k=>{let e;if(s[k]=='(')e=bal(s,k);else{e=k;while(e+1<s.length&&/[\w.]/.test(s[e+1]))e++}if(s[e+1]=='^')return tokF(e+2);return e};
+const a=tokB(i-1),e=tokF(i+1);s=s.slice(0,a)+'\\frac{'+un(s.slice(a,i))+'}{'+un(s.slice(i+1,e+1))+'}'+s.slice(e+1)}
+return s.replace(/\^\(([^()]*)\)/g,'^{$1}').replace(/\^(-?\d+)/g,'^{$1}').replace(/atan/g,'\\arctan ').replace(/\b(sin|cos|tan|ln)\b/g,'\\$1').replace(/\*/g,'\\cdot ').replace(/\bpi\b/g,'\\pi')}
+const TE={A:'Se reconoce la derivada de una función elemental: \\(\\int x^n dx=\\frac{x^{n+1}}{n+1}\\), \\(\\int \\frac1x dx=\\ln|x|\\), \\(\\int e^x dx=e^x\\), \\(\\int\\cos x\\,dx=\\sin x\\)… Con \\(ax+b\\) dentro se divide por \\(a\\): \\(\\int f(ax+b)dx=\\frac{F(ax+b)}{a}\\). Si aparece \\(\\frac{f^{\\prime}}{f}\\), la primitiva es \\(\\ln|f|\\).',
+B:'Se elige \\(t=g(x)\\) de modo que \\(g^{\\prime}(x)\\,dx\\) aparezca en el integrando: \\(\\int f(g(x))\\,g^{\\prime}(x)\\,dx=\\int f(t)\\,dt\\). Se calcula en \\(t\\) y se deshace el cambio. Pista: busca una función y su derivada «escondida» multiplicando.',
+C:'\\(\\int u\\,dv=uv-\\int v\\,du\\). Regla ALPES para elegir \\(u\\): Arcos, Logaritmos, Polinomios, Exponenciales, Seno/coseno (el primero que aparezca es \\(u\\)). Si reaparece la integral inicial (\\(e^x\\sin x\\)) se despeja.',
+D:'Si grado\\((P)\\ge\\) grado\\((Q)\\) se divide primero. Se factoriza \\(Q\\): raíces reales → fracciones simples \\(\\frac{A}{x-a}\\); factor irreducible \\(x^2+c\\) → \\(\\frac{Mx+N}{x^2+c}\\), que da \\(\\ln\\) y \\(\\arctan\\). Para \\(x^2+a^2\\): \\(\\int\\frac{dx}{x^2+a^2}=\\frac1a\\arctan\\frac xa\\).'};
+function chk(fs,Fs){const f=P(fs),F=P(Fs);if(!f||!F)return null;let ok=0,bad=0;for(const x of[.37,.83,1.31,1.77,2.43,3.19,-.6,-1.45]){const h=1e-5,d=(F(x+h)-F(x-h))/(2*h),v=f(x);if(!isFinite(d)||!isFinite(v)||Math.abs(v)>1e7)continue;Math.abs(d-v)<1e-4*(1+Math.abs(v))?ok++:bad++}return bad==0&&ok>=3}
+// ---- Primitivas
+const T={
+A:{n:'A · Casi inmediatas',e:'Se reconoce la derivada de una función elemental: ∫xⁿdx = xⁿ⁺¹/(n+1), ∫1/x = ln|x|, ∫eˣ = eˣ, ∫cos = sen… Con una constante dentro (ax+b) se divide por a: ∫f(ax+b)dx = F(ax+b)/a. Y si aparece f′/f → ln|f|.',g(){const a=r(2,6),b=r(2,5),n=r(2,5);return pick([[`${a}x^${n}`,`${a}/${n+1}*x^${n+1}`],[`1/(${a}x+${b})`,`ln(${a}x+${b})/${a}`],[`e^(${a}x)`,`e^(${a}x)/${a}`],[`${a}cos(${b}x)`,`${a}/${b}*sin(${b}x)`],[`(2x+${b})/(x^2+${b}x+1)`,`ln(x^2+${b}x+1)`],[`${a}/x`,`${a}ln(x)`],[`sin(${a}x)`,`-cos(${a}x)/${a}`],[`${a}x^${n}+${b}x`,`${a}/${n+1}*x^${n+1}+${b}/2*x^2`],[`${a}/(cos(x))^2`,`${a}tan(x)`],[`e^(-${a}x)`,`-e^(-${a}x)/${a}`],[`(${a}x+${b})^${n}`,`(${a}x+${b})^${n+1}/${a*(n+1)}`],[`${a}/(1+x^2)`,`${a}atan(x)`]])}},
+B:{n:'B · Cambio de variable',e:'Se elige t = g(x) de modo que g′(x)dx aparezca en el integrando: ∫f(g(x))g′(x)dx = ∫f(t)dt. Se calcula en t y se deshace el cambio. Pista: busca una función y su derivada «escondida» multiplicando.',g(){const a=r(2,5),b=r(1,4),n=r(2,4);return pick([[`2x(x^2+${a})^${n}`,`(x^2+${a})^${n+1}/${n+1}`],[`${a}x e^(x^2)`,`${a}/2*e^(x^2)`],[`cos(x) sin(x)^${n}`,`sin(x)^${n+1}/${n+1}`],[`ln(x)/x`,`ln(x)^2/2`],[`x/(x^2+${a})`,`ln(x^2+${a})/2`],[`${a}/(1+${a*a}x^2)`,`atan(${a}x)`],[`${a}x^2(x^3+${b})^${n}`,`${a}/${3*(n+1)}*(x^3+${b})^${n+1}`],[`tan(x)`,`-ln(cos(x))`],[`e^x/(e^x+${a})`,`ln(e^x+${a})`],[`cos(x)/(1+sin(x))`,`ln(1+sin(x))`],[`${a}x^2 e^(x^3)`,`${a}/3*e^(x^3)`],[`x(x^2+${a})^${n}`,`(x^2+${a})^${n+1}/${2*(n+1)}`],[`sin(x)e^(cos(x))`,`-e^(cos(x))`]])}},
+C:{n:'C · Por partes',e:'∫u dv = u·v − ∫v du. Regla ALPES para elegir u: Arcos, Logaritmos, Polinomios, Exponenciales, Seno/coseno (el primero que aparezca es u). Si sale otra vez la integral inicial (eˣ·sen x) se despeja.',g(){const a=r(2,4);return pick([[`x e^(${a}x)`,`e^(${a}x)(x/${a}-1/${a*a})`],[`${a}x cos(x)`,`${a}(x sin(x)+cos(x))`],[`x ln(x)`,`x^2/2*ln(x)-x^2/4`],[`ln(x)`,`x ln(x)-x`],[`x^2 e^x`,`e^x(x^2-2x+2)`],[`atan(x)`,`x atan(x)-ln(x^2+1)/2`],[`e^x sin(x)`,`e^x(sin(x)-cos(x))/2`],[`x sin(${a}x)`,`-x cos(${a}x)/${a}+sin(${a}x)/${a*a}`],[`x^2 ln(x)`,`x^3/3*ln(x)-x^3/9`],[`x e^(-${a}x)`,`-e^(-${a}x)(x/${a}+1/${a*a})`],[`ln(x)/x^2`,`-ln(x)/x-1/x`],[`e^(${a}x) cos(x)`,`e^(${a}x)(${a}cos(x)+sin(x))/${a*a+1}`],[`x^2 sin(x)`,`-x^2 cos(x)+2x sin(x)+2cos(x)`]])}},
+D:{n:'D · Racionales',e:'Si grado(P) ≥ grado(Q) se divide primero. Se factoriza Q: raíces reales → fracciones simples A/(x−a); factor irreducible x²+c → (Mx+N)/(x²+c) que da ln y arctg. Para x²+a²: ∫1/(x²+a²) = (1/a)·arctg(x/a).',g(){const a=r(1,4);let b=r(1,4);if(b==a)b=a+1;const p=r(2,3),q=r(2,4),c=r(1,3);return pick([[`1/((x-${a})(x-${b}))`,`(ln(x-${a})-ln(x-${b}))/(${a-b})`],[`(${p}x+${q})/((x-${a})(x-${b}))`,`(${p*a+q})/(${a-b})*ln(x-${a})+(${p*b+q})/(${b-a})*ln(x-${b})`],[`1/(x^2+${c*c})`,`atan(x/${c})/${c}`],[`(x+${q})/(x^2+${c*c})`,`ln(x^2+${c*c})/2+${q}/${c}*atan(x/${c})`],[`1/(x^2-${a*a})`,`(ln(x-${a})-ln(x+${a}))/${2*a}`],[`(x+${q})/(x-${a})^2`,`ln(x-${a})-${a+q}/(x-${a})`],[`(x^2+1)/(x-${a})`,`x^2/2+${a==1?'':a}x+${a*a+1}ln(x-${a})`],[`1/(x^2+${2*c}x+${c*c+1})`,`atan(x+${c})`],[`1/(x(x^2+1))`,`ln(x)-ln(x^2+1)/2`],[`(2x+${q})/(x^2+${q}x+${q*q})`,`ln(x^2+${q}x+${q*q})`]])}}};
+let cur='A',ex;
+function pnew(){ex=T[cur].g();$('#pex').innerHTML='\\(\\displaystyle\\int '+tex(ex[0])+'\\,dx\\)';$('#pin').value='';$('#pmsg').textContent='';$('#pexp').innerHTML='<b>'+T[cur].n+'</b><p>'+TE[cur]+'</p>';mj($('#pex'));mj($('#pexp'))}
+Object.keys(T).forEach(k=>{const b=document.createElement('button');b.className='ch'+(k=='A'?' on':'');b.textContent=T[k].n;b.onclick=()=>{cur=k;document.querySelectorAll('#ptabs .ch').forEach(x=>x.classList.remove('on'));b.classList.add('on');pnew()};$('#ptabs').append(b)});
+$('#pnew').onclick=pnew;
+$('#pchk').onclick=()=>{const v=chk(ex[0],$('#pin').value),m=$('#pmsg');if(v===null){m.className='msg no';m.textContent='No entiendo la expresión.';return}m.className='msg '+(v?'ok':'no');m.textContent=v?'✓ ¡Correcto! Su derivada es el integrando.':'✗ Al derivarla no sale el integrando. Revisa y vuelve a probar.'};
+$('#psol').onclick=()=>{$('#pmsg').className='msg';$('#pmsg').innerHTML='Solución: \\(\\displaystyle '+tex(ex[1])+'+C\\)';mj($('#pmsg'))};
+pnew();
+// ---- Áreas
+const PRE=[['f ≥ 0','x^2+1','','0','2'],['Cambio de signo','x^3-4x','','-2','3'],['sen x en [0,2π]','sin(x)','','0','2*pi'],['Entre curvas','x^2','2x','',''],['Tres cortes','x','x^3','',''],['eˣ y e⁻ˣ, x=1','e^x','e^(-x)','0','1'],['Parábola y recta','x^2-4x','x-4','','']];
+PRE.forEach(p=>{const b=document.createElement('button');b.className='ch';b.textContent=p[0];b.onclick=()=>{$('#af').value=p[1];$('#ag').value=p[2];$('#aa').value=p[3];$('#ab').value=p[4];calc()};$('#pre').append(b)});
+function simp(h,a,b){const n=2000,d=(b-a)/n;let s=h(a)+h(b);for(let i=1;i<n;i++)s+=h(a+i*d)*(i%2?4:2);return s*d/3}
+function roots(h,a,b){const R=[],n=Math.round((b-a)/.01);let p=a,hp=h(a);for(let i=1;i<=n;i++){const x=a+i*(b-a)/n,v=h(x);if(hp*v<0){let l=p,u=x;for(let k=0;k<50;k++){const m=(l+u)/2;h(l)*h(m)<=0?u=m:l=m}R.push((l+u)/2)}p=x;hp=v}return R}
+function calc(){const f=P($('#af').value),g=P($('#ag').value||'0'),o=$('#ares');if(!f||!g){o.className='msg no';o.textContent='Expresión no válida.';return}
+const h=x=>f(x)-g(x);let a=P($('#aa').value||'a'),b=P($('#ab').value||'a');const A=$('#aa').value&&a?a(0):null,B=$('#ab').value&&b?b(0):null;let lo=A,hi=B;
+if(lo==null||hi==null){const R=roots(h,-8,8);if(R.length<2){o.className='msg no';o.textContent='No hay dos puntos de corte: indica a y b.';return}lo=R[0];hi=R[R.length-1]}
+const cuts=[lo,...roots(h,lo,hi),hi],sg=simp(h,lo,hi);let tot=0,tx='';for(let i=0;i<cuts.length-1;i++){const v=simp(h,cuts[i],cuts[i+1]);tot+=Math.abs(v);tx+=`<br>[${cuts[i].toFixed(3)}, ${cuts[i+1].toFixed(3)}]: ∫ = ${v.toFixed(4)} → ${Math.abs(v).toFixed(4)}`}
+o.className='msg';o.innerHTML=`Límites: a = ${lo.toFixed(3)}, b = ${hi.toFixed(3)}<br>\\(\\int_a^b(f-g)\\,dx\\) con signo = ${sg.toFixed(4)}<br><b>Área = ${tot.toFixed(4)} u²</b><span class="mu">${tx}</span>`;mj(o);draw(f,g,h,lo,hi)}
+function draw(f,g,h,lo,hi){const cv=$('#cv'),c=cv.getContext('2d'),W=cv.width,H=cv.height,m=(hi-lo)*.2+.5,x0=lo-m,x1=hi+m;let y0=1e9,y1=-1e9;for(let i=0;i<=300;i++){const x=x0+i*(x1-x0)/300;for(const v of[f(x),g(x),0])if(isFinite(v)){y0=Math.min(y0,v);y1=Math.max(y1,v)}}const pad=(y1-y0)*.1||1;y0-=pad;y1+=pad;
+const X=x=>(x-x0)/(x1-x0)*W,Y=y=>H-(y-y0)/(y1-y0)*H,cs=getComputedStyle(document.documentElement);c.clearRect(0,0,W,H);const mu=cs.getPropertyValue('--mu')||'#888';
+c.strokeStyle=mu;c.lineWidth=1;c.beginPath();c.moveTo(0,Y(0));c.lineTo(W,Y(0));if(x0<0&&x1>0){c.moveTo(X(0),0);c.lineTo(X(0),H)}c.stroke();
+for(let i=0;i<=400;i++){const x=lo+i*(hi-lo)/400,d=h(x);if(!isFinite(d))continue;c.fillStyle=d>=0?(cs.getPropertyValue('--cm').trim()||'#0b7d62')+'66':(cs.getPropertyValue('--rd').trim()||'#c0392b')+'66';c.fillRect(X(x),Y(Math.max(f(x),g(x))),Math.max(1,W/400*(hi-lo)/(x1-x0)+1),Math.abs(Y(f(x))-Y(g(x))))}
+const line=(q,col)=>{c.strokeStyle=col;c.lineWidth=2.5;c.beginPath();let s=0;for(let i=0;i<=400;i++){const x=x0+i*(x1-x0)/400,v=q(x);if(!isFinite(v)||Math.abs(v)>1e6){s=0;continue}s?c.lineTo(X(x),Y(v)):c.moveTo(X(x),Y(v));s=1}c.stroke()};line(f,cs.getPropertyValue('--ac').trim()||'#2f5bd8');line(g,cs.getPropertyValue('--och').trim()||'#e0a100');
+c.fillStyle=mu;c.font='14px sans-serif';c.fillText('f azul · g ocre · verde: f>g · rojo: f<g',8,18)}
+$('#acal').onclick=calc;$('#af').value='x^3-4x';$('#aa').value='-2';$('#ab').value='3';calc();
+// ---- EBAU
+const S='EBAU Comunitat Valenciana · adaptado (completar año/convocatoria)';
+const E=[['A','∫ (3x²+2)/(x³+2x+1) dx'],['A','∫ (e^(3x) + 1/(2x+1)) dx'],['B','∫ x/√(1+x²) dx'],['B','∫ (ln x)²/x dx'],['B','∫ eˣ/(1+e²ˣ) dx (cambio t = eˣ)'],['C','∫ x² ln x dx'],['C','∫ x e^(−x) dx'],['C','∫ eˣ cos x dx'],['D','∫ (x+1)/(x²−3x+2) dx'],['D','∫ 1/(x²+4x+5) dx'],['D','∫ (x³+1)/(x²−1) dx'],['S','Calcula el área de la región limitada por y = x³ − x y el eje OX.'],['S','Calcula el área encerrada entre y = x² − 4x e y = x − 4.'],['S','Calcula el área limitada por y = eˣ, y = e⁻ˣ y la recta x = 1.'],['S','Calcula el área entre y = x² e y = √x.']].map((e,i)=>({id:i,b:e[0],t:e[1],s:S,sel:false}));
+const LX=['\\(\\displaystyle\\int\\frac{3x^2+2}{x^3+2x+1}\\,dx\\)','\\(\\displaystyle\\int\\left(e^{3x}+\\frac{1}{2x+1}\\right)dx\\)','\\(\\displaystyle\\int\\frac{x}{\\sqrt{1+x^2}}\\,dx\\)','\\(\\displaystyle\\int\\frac{(\\ln x)^2}{x}\\,dx\\)','\\(\\displaystyle\\int\\frac{e^x}{1+e^{2x}}\\,dx\\) (cambio \\(t=e^x\\))','\\(\\displaystyle\\int x^2\\ln x\\,dx\\)','\\(\\displaystyle\\int x\\,e^{-x}\\,dx\\)','\\(\\displaystyle\\int e^x\\cos x\\,dx\\)','\\(\\displaystyle\\int\\frac{x+1}{x^2-3x+2}\\,dx\\)','\\(\\displaystyle\\int\\frac{1}{x^2+4x+5}\\,dx\\)','\\(\\displaystyle\\int\\frac{x^3+1}{x^2-1}\\,dx\\)','Calcula el área de la región limitada por \\(y=x^3-x\\) y el eje \\(OX\\).','Calcula el área encerrada entre \\(y=x^2-4x\\) e \\(y=x-4\\).','Calcula el área limitada por \\(y=e^x\\), \\(y=e^{-x}\\) y la recta \\(x=1\\).','Calcula el área entre \\(y=x^2\\) e \\(y=\\sqrt{x}\\).'];E.forEach((e,i)=>e.t=LX[i]);const BN={A:'Casi inmediatas',B:'Cambio de variable',C:'Por partes',D:'Racionales',S:'Áreas'};let fl=new Set(Object.keys(BN));
+Object.keys(BN).forEach(k=>{const b=document.createElement('button');b.className='ch on';b.textContent=BN[k];b.onclick=()=>{fl.has(k)?fl.delete(k):fl.add(k);b.classList.toggle('on');list()};$('#ech').append(b)});
+function list(){$('#elist').innerHTML='';E.filter(e=>fl.has(e.b)).forEach(e=>{const d=document.createElement('label');d.className='ex';d.innerHTML=`<input type="checkbox" ${e.sel?'checked':''}><div>${e.t}<div class="mu">${BN[e.b]} · ${e.s}</div></div>`;d.querySelector('input').onchange=ev=>e.sel=ev.target.checked;$('#elist').append(d)});mj($('#elist'))}
+list();
+$('#egen').onclick=()=>{let pool=E.filter(e=>fl.has(e.b)&&e.sel);if(!pool.length)pool=E.filter(e=>fl.has(e.b));const q=[...pool].sort(()=>Math.random()-.5).slice(0,4);const x=$('#exam');x.style.display='block';$('#eprint').style.display='inline-block';
+x.innerHTML=`<h2 style="margin-top:0">Examen de cálculo integral · 2º Bachillerato</h2><div class="row"><div>Nombre: ________________</div><div>Grupo: ______</div><div>Fecha: ________</div></div><p class="mu">Cada pregunta vale 2,5 puntos. Justifica todos los pasos.</p>`+q.map((e,i)=>`<div class="q"><b>${i+1}.</b> ${e.t} <span class="mu">(2,5 p)</span><div class="mu" style="font-size:.78rem">${BN[e.b]} · ${e.s}</div><div style="height:90px"></div></div>`).join('');if(q.length<4)x.insertAdjacentHTML('beforeend','<p class="mu">Solo hay '+q.length+' ejercicios con ese filtro.</p>');mj(x)};
+// ---- tabs
+document.querySelectorAll('.tb').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tb').forEach(x=>x.classList.remove('on'));b.classList.add('on');document.querySelectorAll('.sec').forEach(s=>s.classList.toggle('on',s.id==b.dataset.s))});
+</script></body></html>
