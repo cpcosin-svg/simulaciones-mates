@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Trenzas, S₄ y movimientos</title>
+<meta name="claude:search" content="Simulador educativo de teoría de grupos para 2º ESO. Se componen trenzas del grupo simétrico S4, se explora su tabla de multiplicar y se realiza S4 como movimientos de un tetraedro y como giros de un cubo. Colorido y visual, parecido a un laboratorio de permutaciones.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f4f5fb;--card:#fff;--tx:#1f2430;--mut:#667089;--bd:#e1e4f0;--ac:#6d4aff;--ac2:#ece8ff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#13151f;--card:#1e2130;--tx:#eef0f8;--mut:#9aa1b8;--bd:#2d3248;--ac:#a08bff;--ac2:#2b2750}}
+:root[data-theme="dark"]{--bg:#13151f;--card:#1e2130;--tx:#eef0f8;--mut:#9aa1b8;--bd:#2d3248;--ac:#a08bff;--ac2:#2b2750}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--tx);font:16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;padding:14px;max-width:760px;margin:auto}
+h1{font-size:1.35rem;margin:4px 0 2px}.sub{color:var(--mut);margin:0 0 12px;font-size:.92rem}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.tabs button{flex:1;min-width:110px;padding:10px;border:2px solid var(--bd);background:var(--card);color:var(--tx);border-radius:14px;font-weight:700;cursor:pointer}
+.tabs button.on{background:var(--ac);border-color:var(--ac);color:#fff}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:14px;margin-bottom:12px}
+.info{background:var(--ac2);border-radius:14px;padding:10px 12px;font-size:.93rem;margin-bottom:12px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+select,.btn{font:inherit;padding:8px 12px;border-radius:12px;border:2px solid var(--bd);background:var(--card);color:var(--tx)}
+.btn{cursor:pointer;font-weight:600}.btn.p{background:var(--ac);border-color:var(--ac);color:#fff}
+.flex{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:flex-start}
+.big{font-size:1.15rem;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(66px,1fr));gap:6px}
+.grid button{border:2px solid var(--bd);background:var(--card);color:var(--tx);border-radius:12px;padding:3px;cursor:pointer;font-size:.72rem}
+.grid button:hover{border-color:var(--ac)}
+.msg{font-weight:700;min-height:1.4em}
+.ok{color:#10a56b}.no{color:#e0453a}
+#tab{display:grid;grid-template-columns:repeat(24,1fr);gap:1px;min-width:340px}
+#tab div{aspect-ratio:1;border-radius:2px;cursor:pointer}
+#t24 td,#t24 th{border-bottom:1px solid var(--bd);padding:2px 6px}
+canvas{width:100%;max-width:340px;aspect-ratio:1;touch-action:none;border-radius:16px;background:var(--bg);border:1px solid var(--bd)}
+svg text{font-family:inherit}
+</style></head><body>
+<p style="margin:0 0 6px"><a href="../index.html" style="color:var(--ac)">← Simulaciones de matemáticas</a></p>
+<h1>🪢 Trenzas, S₄ y movimientos</h1>
+<p class="sub">Componer trenzas, la tabla de multiplicar de S₄ y cómo vive S₄ dentro de un tetraedro y de un cubo.</p>
+<details class="card" open><summary style="cursor:pointer;font-weight:700">📖 Lo que hemos hecho en clase</summary>
+<p><b>La pregunta:</b> ¿de qué maneras nos podemos sentar 4 personas en 4 sillas? Podríamos contarlas (4·3·2·1 = 24), pero lo interesante no es el número: es entender <b>la estructura</b> que hay detrás.</p>
+<p><b>Cada forma de cambiarnos de sitio es una trenza:</b> el 1 pasa al 2, el 2 al 1 y el 3 y el 4 se quedan quietos, por ejemplo.</p>
+<p><b>Lo que descubrimos:</b></p>
+<ul style="margin:0 0 8px;padding-left:20px"><li>Hacer un cambio y luego otro <b>es otro cambio</b>: siempre sale una de las 24 trenzas.</li><li>Hay un cambio que no hace nada (todos se quedan como están).</li><li>Todo cambio se puede deshacer con otro cambio.</li><li>El <b>orden importa</b>: hacer A y luego B no siempre es lo mismo que B y luego A.</li></ul>
+<p style="margin:0">Esta estructura se llama <b>grupo</b> (aquí, S₄). En este simulador practicamos a multiplicar trenzas y descubrimos que el mismo grupo aparece en otros sitios: los movimientos de un tetraedro y los giros de un cubo.</p></details>
+<div class="tabs" id="tabs"></div>
+
+<section id="p0">
+ <div class="info">Pon la trenza <b>A</b> y a continuación la trenza <b>B</b>: actúa primero A y después B. ⚠️ Pero el producto se escribe <b>B · A</b>: se escribe de derecha a izquierda, como en árabe, y el que actúa primero va a la derecha (igual que en f(g(x)), donde actúa primero g). Quita los números del medio y verás que sale <b>otra trenza</b> de las 24.</div>
+ <div class="card">
+  <div class="row">Primero <select id="sa"></select> después <select id="sb"></select></div>
+  <div class="row"><button class="btn" id="merge">✂️ Quitar números del medio</button><button class="btn p" id="reto">🎲 Reto: ¿qué trenza sale?</button><button class="btn" id="free">👀 Ver resultado</button></div>
+  <div class="flex"><div id="comp"></div><div id="res" style="text-align:center"></div></div>
+  <div class="msg" id="msg"></div>
+  <div class="grid" id="g1" style="display:none"></div>
+ </div>
+</section>
+
+<section id="p1" hidden>
+ <div class="info">Cada casilla es <b>fila · columna</b>: actúa primero la columna y después la fila. El color de cada casilla es la trenza resultante. Toca una casilla para verla en acción.</div>
+ <div class="card">
+  <div class="row"><label><input type="checkbox" id="nc"> Resaltar casillas donde <b>A·B ≠ B·A</b> (el orden importa)</label></div>
+  <div class="msg" id="tip">Pasa el dedo o el ratón por la tabla</div>
+  <div style="overflow-x:auto"><div id="tab"></div></div>
+ </div>
+</section>
+
+<section id="p2" hidden>
+ <div class="info"><b>Isometría</b> = movimiento que <b>no deforma</b> la figura: el tetraedro acaba igual, solo cambian de sitio sus vértices. <b>Realizar S₄</b> en el tetraedro es hacer que cada trenza sea un movimiento: la trenza dice a qué vértice va cada vértice. Hacer una trenza y luego otra = hacer un movimiento y luego otro.</div>
+ <div class="card"><div class="flex">
+  <div><canvas id="c3" width="340" height="340"></canvas><div class="msg" style="text-align:center;color:var(--mut);font-weight:400">Arrastra para girar la vista</div></div>
+  <div style="flex:1;min-width:200px"><div id="r3"></div><div class="row" style="margin-top:8px"><button class="btn p" id="dado">🎲 Tirar el dado</button><button class="btn" id="rs3">↺ Reiniciar</button></div></div>
+ </div>
+ <p style="margin:10px 0 6px;font-weight:700">Elige un movimiento (una trenza):</p><div class="grid" id="g3"></div></div>
+</section>
+
+<section id="p3" hidden>
+ <div class="info">Un cubo tiene <b>4 diagonales</b> (4 colores). Los <b>24 giros</b> del cubo las barajan de todas las formas posibles: ¡los giros del cubo son otra forma de realizar S₄! Gira el cubo y mira qué trenza sale: el simulador coloca el cubo con el <b>eje de giro vertical y fijo</b>, como una peonza, y lo marca con un arco y explica cómo se mueven los números 1 2 3 4.</div>
+ <div class="card"><div class="flex">
+  <div style="width:340px;max-width:100%"><canvas id="c4" width="340" height="340"></canvas><div class="msg" style="text-align:center;color:var(--mut);font-weight:400">Arrastra para girar la vista</div>
+   <div id="b4"></div>
+   <div class="row" style="margin-top:6px"><button class="btn p" id="az4">🎲 Giro al azar</button><button class="btn" id="rs4">↺ Reiniciar</button></div></div>
+  <div style="flex:1;min-width:220px"><div id="r4"></div></div>
+ </div></div>
+</section>
+
+
+<section id="p4" hidden>
+ <div class="info"><b>Generadores y relaciones.</b> Todo S₄ sale de dos trenzas: <b>σ</b> = (1 2 3 4) (todos dan un paso) y <b>τ</b> = (2 3) (se cambian dos). Cumplen las <b>relaciones</b> σ⁴ = τ² = (στ)³ = e, y con ellas basta para que el grupo tenga exactamente 24 elementos. Cada elemento es una <b>palabra</b> en σ y τ (aquí, la más corta). Se lee de derecha a izquierda: en <b>στ</b> actúa primero τ.</div>
+ <div class="card"><b>Calculadora</b>
+  <div class="row" style="margin-top:8px">x <select id="ex"></select> y <select id="ey"></select> n <select id="en"></select></div><div id="calc"></div></div>
+ <div class="card"><b>Ejercicios</b>
+  <div class="row" style="margin-top:8px"><select id="et"><option value="mix">Mezcla</option><option value="op">Operaciones</option><option value="pow">Potencias</option><option value="inv">Inversos</option><option value="ord">Orden</option><option value="eq1">Ecuaciones x·z = y</option><option value="eq2">Ecuaciones z·x = y</option><option value="sq">Raíces cuadradas z² = y</option></select><button class="btn p" id="enew">🎲 Otro</button></div>
+  <div id="eq" style="margin:8px 0"></div>
+  <div class="row"><select id="ea"></select><button class="btn p" id="ech">Comprobar</button><button class="btn" id="esol">💡 Solución</button></div><div class="msg" id="efb"></div></div>
+ <div class="card"><b>Los 24 elementos</b> en palabras de σ y τ
+  <div style="overflow-x:auto"><table id="t24" style="border-collapse:collapse;font-size:.85rem;text-align:center;width:100%"></table></div></div>
+</section>
+<script>
+const COL=['#ef4444','#f59e0b','#10b981','#3b82f6'];
+const $=s=>document.querySelector(s);
+// ---------- grupo
+let ALL=[];(function g(p,r){if(!r.length){ALL.push(p);return}r.forEach((x,i)=>g([...p,x],r.filter((_,j)=>j!=i)))})([],[0,1,2,3]);
+const fix=p=>p.filter((x,i)=>x==i).length;
+ALL.sort((a,b)=>(fix(b)-fix(a))||(a.join()<b.join()?-1:1));
+const comp=(a,b)=>a.map(x=>b[x]),gp=(x,y)=>comp(y,x);
+const idx=p=>ALL.findIndex(q=>q.join()==p.join());
+function name(p){const seen=[],out=[];for(let i=0;i<4;i++){if(seen[i]||p[i]==i)continue;let c=[],j=i;while(!seen[j]){seen[j]=1;c.push(j+1);j=p[j]}out.push('('+c.join(' ')+')')}return out.length?out.join(''):'e'}
+const even=p=>{let s=0;for(let i=0;i<4;i++)for(let j=i+1;j<4;j++)if(p[i]>p[j])s++;return s%2==0};
+// ---------- dibujo de trenzas
+const xs=(x0,w,i)=>x0+w*(i+.5)/4;
+function strands(p,x0,y0,w,h,sw,cols=COL){let s='';for(let i=0;i<4;i++){const a=xs(y0,h,i),b=xs(y0,h,p[i]),m=x0+w/2,d=`M${x0} ${a}C${m} ${a} ${m} ${b} ${x0+w} ${b}`;
+ s+=`<path d="${d}" fill="none" stroke-linecap="round" style="stroke:var(--card);stroke-width:${sw+4}"/><path d="${d}" fill="none" stroke-linecap="round" style="stroke:${cols[i]};stroke-width:${sw}"/>`}return s}
+const circ=(x,y,n,c,r=11)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/><text x="${x}" y="${y+4}" text-anchor="middle" fill="#fff" font-size="${r+1}" font-weight="700">${n}</text>`;
+function full(p,W=130,H=110){let s=`<svg width="${W+44}" height="${H}" viewBox="0 0 ${W+44} ${H}">`;for(let i=0;i<4;i++)s+=circ(14,xs(10,H-20,i),i+1,COL[i]);
+ s+=strands(p,28,10,W,H-20,6);for(let m=0;m<4;m++)s+=circ(W+30,xs(10,H-20,m),m+1,COL[p.indexOf(m)]);return s+'</svg>'}
+const mini=p=>`<svg width="56" height="44" viewBox="0 0 56 44">${strands(p,3,2,50,40,3.5)}</svg>`;
+function gridHTML(){return ALL.map((p,i)=>`<button data-i="${i}">${mini(p)}<br>${name(p)}</button>`).join('')}
+// ---------- pestañas
+const NAMES=['1 · Trenzas','2 · Tabla','3 · Tetraedro','4 · Cubo','5 · Álgebra'];let cur=0;
+NAMES.forEach((n,i)=>{const b=document.createElement('button');b.textContent=n;b.onclick=()=>go(i);$('#tabs').append(b)});
+function go(i){cur=i;[0,1,2,3,4].forEach(k=>{$('#p'+k).hidden=k!=i;$('#tabs').children[k].classList.toggle('on',k==i)});if(i==0)r1()}
+// ---------- pestaña 1
+const S={a:5,b:13,merged:false,practice:false,solved:false};
+[$('#sa'),$('#sb')].forEach(sel=>sel.innerHTML=ALL.map((p,i)=>`<option value="${i}">${name(p)}</option>`).join(''));
+$('#sa').onchange=e=>{S.a=+e.target.value;S.practice=false;r1()};$('#sb').onchange=e=>{S.b=+e.target.value;S.practice=false;r1()};
+$('#merge').onclick=()=>{S.merged=!S.merged;r1()};
+$('#free').onclick=()=>{S.practice=false;r1()};
+$('#reto').onclick=()=>{S.a=Math.floor(Math.random()*24);S.b=Math.floor(Math.random()*24);S.practice=true;S.solved=false;S.merged=false;r1()};
+$('#g1').innerHTML=gridHTML();
+$('#g1').onclick=e=>{const b=e.target.closest('button');if(!b)return;const ab=comp(ALL[S.a],ALL[S.b]);
+ if(+b.dataset.i==idx(ab)){S.solved=true;$('#msg').innerHTML='<span class="ok">✅ ¡Correcto!</span>';r1(true)}else $('#msg').innerHTML='<span class="no">❌ Esa no es. Sigue las líneas de color de arriba abajo.</span>'};
+function r1(keep){const a=ALL[S.a],b=ALL[S.b],ab=comp(a,b);$('#sa').value=S.a;$('#sb').value=S.b;
+ let x=36,s=`<svg width="${S.merged?292:320}" height="200" viewBox="0 0 ${S.merged?292:320} 200">`;
+ for(let i=0;i<4;i++)s+=circ(18,xs(24,160,i),i+1,COL[i]);
+ s+=`<text x="${x+55}" y="14" text-anchor="middle" font-size="12" fill="var(--mut)">A</text>`+strands(a,x,24,110,160,6);x+=110;
+ if(!S.merged){for(let j=0;j<4;j++)s+=circ(x+14,xs(24,160,j),j+1,COL[a.indexOf(j)]);x+=28}
+ const bc=[0,1,2,3].map(j=>COL[a.indexOf(j)]);
+ s+=`<text x="${x+55}" y="14" text-anchor="middle" font-size="12" fill="var(--mut)">B</text>`+strands(b,x,24,110,160,6,bc);x+=110;
+ for(let m=0;m<4;m++)s+=circ(x+16,xs(24,160,m),m+1,COL[ab.indexOf(m)]);
+ $('#comp').innerHTML=s+'</svg>';
+ const hide=S.practice&&!S.solved;
+ $('#res').innerHTML=hide?`<div class="big">B · A = ?</div><div style="font-size:3rem">🤔</div>`:`<div class="big">${name(b)} · ${name(a)} = ${name(ab)}</div>${full(ab)}`;
+ $('#g1').style.display=hide?'grid':'none';if(!keep)$('#msg').textContent=hide?'Elige la trenza resultante:':''}
+// ---------- pestaña 2
+const T=$('#tab');let th='';ALL.forEach((a,i)=>ALL.forEach((b,j)=>{const r=idx(gp(a,b)),nc=idx(gp(b,a))!=r;
+ th+=`<div data-i="${i}" data-j="${j}" data-nc="${nc?1:0}" style="background:${r?`hsl(${r*15} 70% 55%)`:'#999'}"></div>`}));T.innerHTML=th;
+function dim(){T.querySelectorAll('div').forEach(d=>d.style.opacity=$('#nc').checked&&d.dataset.nc=='0'?.15:1)}
+$('#nc').onchange=dim;
+function tip(e){const d=e.target.closest('div[data-i]');if(!d)return;const a=ALL[d.dataset.i],b=ALL[d.dataset.j];$('#tip').textContent=`${name(a)} · ${name(b)} = ${name(gp(a,b))}${d.dataset.nc=='1'?'   (¡y al revés da otra cosa!)':''}`}
+T.onpointermove=tip;T.onclick=e=>{const d=e.target.closest('div[data-i]');if(!d)return;S.a=+d.dataset.j;S.b=+d.dataset.i;S.practice=false;go(0)};
+// ---------- 3D
+let Vm,VA=null,pin=false,drag=null;
+function proj(p,W=340){const[x,y,z]=mv(Vm,p),k=6/(6-z);return[W/2+x*SC*k,W/2-y*SC*k,z,k]}
+let SC=80;
+['c3','c4'].forEach(id=>{const c=document.getElementById(id);c.onpointerdown=e=>{drag=[e.clientX,e.clientY];c.setPointerCapture(e.pointerId)};
+ c.onpointermove=e=>{if(!drag)return;VA=null;Vm=mul(rod([1,0,0],(e.clientY-drag[1])*.01),mul(rod([0,1,0],(e.clientX-drag[0])*.01),Vm));drag=[e.clientX,e.clientY]};c.onpointerup=()=>drag=null});
+const ease=t=>t<.5?2*t*t:1-2*(1-t)**2,lerp=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t);
+const css=()=>getComputedStyle(document.documentElement);
+function dot(ctx,p,n,c,r){ctx.beginPath();ctx.arc(p[0],p[1],r*p[3],0,7);ctx.fillStyle=c;ctx.fill();ctx.fillStyle='#fff';ctx.font=`bold ${13*p[3]}px system-ui`;ctx.textAlign='center';ctx.fillText(n,p[0],p[1]+4.5*p[3])}
+// tetraedro
+const TP=[[1,1,1],[1,-1,-1],[-1,1,-1],[-1,-1,1]];
+const A3={pi:[0,1,2,3],from:[0,1,2,3],t0:0};
+$('#g3').innerHTML=gridHTML();
+$('#g3').onclick=e=>{const b=e.target.closest('button');if(b)mv3(ALL[+b.dataset.i])};
+function mv3(g){A3.from=A3.pi.slice();A3.pi=A3.pi.map(q=>g[q]);A3.t0=performance.now();A3.g=g;r3()}
+$('#dado').onclick=()=>mv3(ALL[1+Math.floor(Math.random()*23)]);
+$('#rs3').onclick=()=>{A3.pi=[0,1,2,3];A3.from=[0,1,2,3];A3.t0=0;A3.g=null;r3()};
+function r3(){const p=A3.pi;$('#r3').innerHTML=`<div class="big">Movimiento total: ${name(p)}</div>${A3.g?`<div style="color:var(--mut)">Último: ${name(A3.g)}</div>`:''}<div>${even(p)?'🖐️ Se puede hacer con las manos (un giro)':'🪞 Necesita un espejo (los vértices quedan "al revés")'}</div>${full(p,90,90)}`}
+function draw3(now){const c=$('#c3'),ctx=c.getContext('2d');ctx.clearRect(0,0,340,340);SC=80;const t=Math.min(1,(now-A3.t0)/800),e=ease(t);
+ const P=[0,1,2,3].map(k=>proj(lerp(TP[A3.from[k]],TP[A3.pi[k]],e)));
+ ctx.fillStyle='rgba(120,100,255,.13)';[[0,1,2],[0,1,3],[0,2,3],[1,2,3]].forEach(f=>{ctx.beginPath();f.forEach((k,i)=>i?ctx.lineTo(P[k][0],P[k][1]):ctx.moveTo(P[k][0],P[k][1]));ctx.fill()});
+ ctx.strokeStyle=css().getPropertyValue('--mut');ctx.lineWidth=2;for(let i=0;i<4;i++)for(let j=i+1;j<4;j++){ctx.beginPath();ctx.moveTo(P[i][0],P[i][1]);ctx.lineTo(P[j][0],P[j][1]);ctx.stroke()}
+ [0,1,2,3].sort((a,b)=>P[a][2]-P[b][2]).forEach(k=>dot(ctx,P[k],k+1,COL[k],14))}
+// cubo
+const D=[[1,1,1],[1,1,-1],[1,-1,1],[-1,1,1]],I3=[[1,0,0],[0,1,0],[0,0,1]];
+const mul=(A,B)=>A.map(r=>[0,1,2].map(j=>r[0]*B[0][j]+r[1]*B[1][j]+r[2]*B[2][j]));
+const mv=(M,v)=>M.map(r=>r[0]*v[0]+r[1]*v[1]+r[2]*v[2]),rnd=M=>M.map(r=>r.map?r.map(Math.round):Math.round(r)),trn=M=>M[0].map((_,j)=>M.map(r=>r[j]));
+const nrm=u=>{const l=Math.hypot(...u);return u.map(x=>x/l)},cr=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+function rod(u,a){const[x,y,z]=nrm(u),c=Math.cos(a),s=Math.sin(a),k=1-c;return[[c+x*x*k,x*y*k-z*s,x*z*k+y*s],[y*x*k+z*s,c+y*y*k,y*z*k-x*s],[z*x*k-y*s,z*y*k+x*s,c+z*z*k]]}
+function permOf(M){return D.map(d=>{const w=mv(M,d);return D.findIndex(q=>q.every((x,i)=>Math.abs(x-w[i])<.01)||q.every((x,i)=>Math.abs(x+w[i])<.01))})}
+const dgi=v=>D.findIndex(q=>q.every((x,i)=>x==v[i])||q.every((x,i)=>x==-v[i]));
+const defV=()=>mul(rod([1,0,0],-.5),rod([0,1,0],.6));Vm=defV();
+function setView(to,d){const from=Vm,Q=mul(to,trn(from)),an=Math.acos(Math.max(-1,Math.min(1,(Q[0][0]+Q[1][1]+Q[2][2]-1)/2)));let ax=[Q[2][1]-Q[1][2],Q[0][2]-Q[2][0],Q[1][0]-Q[0][1]];if(Math.hypot(...ax)<1e-3)ax=[0,1,2].map(j=>[0,1,2].map(r=>Q[r][j]+(r==j?1:0))).sort((p,q)=>Math.hypot(...q)-Math.hypot(...p))[0];if(an<1e-4){Vm=to;VA=null}else VA={from,to,ax:nrm(ax),an,t0:performance.now(),d}}
+function stepV(now){if(!VA)return;const t=Math.min(1,(now-VA.t0)/VA.d);Vm=t>=1?VA.to:mul(rod(VA.ax,VA.an*ease(t)),VA.from);if(t>=1)VA=null}
+const alignM=u=>{const d=u[1];return d>.9999?I3:d<-.9999?rod([1,0,0],Math.PI):rod(cr(u,[0,1,0]),Math.acos(d))};
+const C4={R:I3,anim:null,shown:null,exp:null,last:null,seen:new Set(['0,1,2,3'])},CV=[];
+for(const x of[-1,1])for(const y of[-1,1])for(const z of[-1,1])CV.push([x,y,z]);
+const FACES=[];[0,1,2].forEach(a=>[-1,1].forEach(s=>{const b=(a+1)%3,c=(a+2)%3;FACES.push([[-1,-1],[1,-1],[1,1],[-1,1]].map(([u,v])=>{const p=[0,0,0];p[a]=s;p[b]=u;p[c]=v;return p}))}));
+const MOVES=[];
+function mv4(kind,u,deg,k){if(C4.anim)fin4();u=nrm(u);pin=true;setView(mul(rod([1,0,0],-.5),mul(rod([0,1,0],.6),alignM(u))),700);C4.anim=C4.shown={kind,u,ang:deg*Math.PI/180,t0:performance.now()+700,R0:C4.R,k}}
+function fin4(){const a=C4.anim;if(!a)return;a.M=rnd(rod(a.u,a.ang));C4.R=rnd(mul(a.M,C4.R));let g=permOf(a.M);if(a.kind=='diag'){const T=permOf(a.R0);g=T.map((q,k)=>T.indexOf(g[q]))}a.g=C4.last=g;C4.exp=a;C4.anim=null;C4.seen.add(permOf(C4.R).join());r4()}
+const B4=$('#b4');
+const GR=[],TB=document.createElement('div');TB.className='row';TB.style.margin='6px 0 2px';B4.append(TB);
+function showG(i){GR.forEach((d,k)=>d.hidden=k!=i);[...TB.children].forEach((b,k)=>b.classList.toggle('p',k==i))}
+function grp(t,lab){const d=document.createElement('div');d.innerHTML=`<div style="color:var(--mut);margin:2px 0 4px;font-size:.85rem">${t}</div>`;const r=document.createElement('div');r.className='row';r.style.marginBottom='2px';d.append(r);B4.append(d);const i=GR.length;GR.push(d);const b=document.createElement('button');b.className='btn';b.textContent=lab;b.onclick=()=>showG(i);TB.append(b);return r}
+function bt(r,txt,fn,col){const b=document.createElement('button');b.className='btn';b.textContent=txt;b.style.padding='6px 9px';if(col)b.style.borderColor=col;b.onclick=fn;r.append(b);MOVES.push(fn)}
+let rr=grp('Eje por el centro de dos caras opuestas','Caras (9)');
+['x','y','z'].forEach((n,ax)=>{const u=[0,0,0];u[ax]=1;bt(rr,'↻ '+n+' 90°',()=>mv4('face',u,90));bt(rr,'↺ '+n+' 90°',()=>mv4('face',u,-90));bt(rr,n+' 180°',()=>mv4('face',u,180))});
+rr=grp('120° por una diagonal: la diagonal del número elegido no se mueve','Diagonales (8)');
+[0,1,2,3].forEach(k=>{bt(rr,'↻ '+(k+1),()=>mv4('diag',mv(C4.R,D[k]),120,k),COL[k]);bt(rr,'↺ '+(k+1),()=>mv4('diag',mv(C4.R,D[k]),-120,k),COL[k])});
+rr=grp('Media vuelta por los puntos medios de dos aristas opuestas','Aristas (6)');
+[[1,1,0],[1,-1,0],[1,0,1],[1,0,-1],[0,1,1],[0,1,-1]].forEach((u,i)=>bt(rr,'180° · '+(i+1),()=>mv4('edge',u,180)));
+showG(0);
+$('#az4').onclick=()=>MOVES[Math.floor(Math.random()*MOVES.length)]();
+$('#rs4').onclick=()=>{pin=false;setView(defV(),500);C4.R=I3;C4.anim=C4.shown=C4.exp=C4.last=null;C4.seen=new Set(['0,1,2,3']);r4()};
+const fullF=(p,W,H)=>full(p,W,H).replace('</svg>',[0,1,2,3].filter(i=>p[i]==i).map(i=>[14,W+30].map(x=>`<circle cx="${x}" cy="${xs(10,H-20,i)}" r="15" fill="none" style="stroke:var(--tx);stroke-width:2.5"/>`).join('')).join('')+'</svg>');
+function expl(a){if(!a)return'<p style="color:var(--mut)">Elige un giro. Cada número vive en <b>dos vértices opuestos</b> (los extremos de su diagonal): lo que importa es a qué diagonal va cada diagonal.</p>';
+ const fx=[0,1,2,3].filter(i=>a.g[i]==i).map(i=>i+1);let h='';
+ if(a.kind=='face'){const ax=a.u.findIndex(x=>Math.abs(x)>.5),sq=s=>{let v=[1,1,1],L=[];v[ax]=s;for(let k=0;k<4;k++){const l=dgi(rnd(mv(trn(a.R0),v)));if(L.includes(l))break;L.push(l);v=rnd(mv(a.M,v))}return L.map(x=>x+1).join(' → ')};
+  h=`<b>Eje:</b> une los centros de dos caras opuestas. Mirando la cara de arriba los números se mueven así: <b>${sq(1)}</b>; en la de abajo: <b>${sq(-1)}</b>. ¡Es la <b>misma permutación escrita de dos formas</b>! Cada número está arriba y abajo, y los dos vértices se mueven igual.`}
+ else if(a.kind=='diag')h=`<b>Eje:</b> la diagonal del <b>${a.k+1}</b>, que une dos vértices con el mismo número. Esa pareja queda fija: el ${a.k+1} no se mueve y los otros tres números giran en ciclo. Mira la trenza del giro: el ${a.k+1} va recto, rodeado.`;
+ else h=`<b>Eje:</b> une los puntos medios de dos aristas opuestas. Media vuelta: se intercambian dos números y quedan quietos ${fx.join(' y ')}.`;
+ return`<div class="info" style="margin:8px 0">${h}<br>Permutación: <b>${name(a.g)}</b>${fx.length&&a.kind!='diag'?'':''}</div>`}
+function r4(){const p=permOf(C4.R);$('#r4').innerHTML=`<div class="big">Trenza del cubo: ${name(p)}</div>${C4.last?`<div style="color:var(--mut)">Último giro: ${name(C4.last)}${C4.exp&&C4.exp.kind=='diag'?' (contado con los números del cubo: el de la diagonal queda fijo)':' · se escribe: último · anterior'}</div>`:''}<div style="color:var(--mut)">Trenzas distintas conseguidas: <b>${C4.seen.size}</b> de 24</div>${expl(C4.exp)}<div class="flex" style="justify-content:flex-start;gap:14px"><div style="text-align:center"><div style="color:var(--mut);font-size:.85rem">Trenza del último giro<br>(números fijos rodeados)</div>${C4.last?fullF(C4.last,90,90):'<div style="padding:30px;color:var(--mut)">—</div>'}</div><div style="text-align:center"><div style="color:var(--mut);font-size:.85rem">Trenza total del cubo<br>(cómo está ahora)</div>${full(p,90,90)}</div></div>`}
+function draw4(now){const c=$('#c4'),ctx=c.getContext('2d');ctx.clearRect(0,0,340,340);SC=62;let R=C4.R,p=1;const a=C4.anim;
+ if(a){const t=Math.max(0,(now-a.t0)/1200);if(t>=1){fin4();R=C4.R}else{p=ease(t);R=mul(rod(a.u,a.ang*p),R)}}
+ const tr=v=>proj(mv(R,v)),ac=css().getPropertyValue('--ac').trim();
+ ctx.fillStyle='rgba(120,100,255,.10)';FACES.forEach(f=>{ctx.beginPath();f.forEach((v,i)=>{const q=tr(v);i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1])});ctx.fill()});
+ ctx.strokeStyle=css().getPropertyValue('--mut');ctx.lineWidth=1.5;
+ CV.forEach((x,i)=>CV.forEach((y,j)=>{if(j>i&&x.filter((v,k)=>v!=y[k]).length==1){const q=tr(x),w=tr(y);ctx.beginPath();ctx.moveTo(q[0],q[1]);ctx.lineTo(w[0],w[1]);ctx.stroke()}}));
+ D.forEach((d,k)=>{const q=tr(d),w=tr(d.map(x=>-x));ctx.strokeStyle=COL[k];ctx.lineWidth=3;ctx.setLineDash([7,5]);ctx.beginPath();ctx.moveTo(q[0],q[1]);ctx.lineTo(w[0],w[1]);ctx.stroke();ctx.setLineDash([])});
+ const sh=C4.shown;if(sh){const col=sh.kind=='diag'?COL[sh.k]:ac,u=sh.u,tip=sh.kind=='face'?1:sh.kind=='diag'?1.73:1.41,e1=nrm(cr(u,Math.abs(u[0])<.9?[1,0,0]:[0,1,0])),e2=cr(u,e1),pt=th=>proj([0,1,2].map(i=>u[i]*(tip+.5)+.9*(Math.cos(th)*e1[i]+Math.sin(th)*e2[i])));
+  const q1=proj(u.map(x=>-2.4*x)),q2=proj(u.map(x=>2.4*x)),ang=sh.ang;ctx.strokeStyle=col;ctx.fillStyle=col;ctx.lineWidth=2;ctx.setLineDash([3,4]);ctx.beginPath();ctx.moveTo(q1[0],q1[1]);ctx.lineTo(q2[0],q2[1]);ctx.stroke();ctx.setLineDash([]);
+  ctx.lineWidth=4;ctx.beginPath();for(let i=0;i<=40;i++){const P=pt(ang*i/40);i?ctx.lineTo(P[0],P[1]):ctx.moveTo(P[0],P[1])}ctx.stroke();
+  const P1=pt(ang),P0=pt(ang*.93),dx=P1[0]-P0[0],dy=P1[1]-P0[1],l=Math.hypot(dx,dy)||1,ux=dx/l,uy=dy/l;ctx.beginPath();ctx.moveTo(P1[0]+ux*10,P1[1]+uy*10);ctx.lineTo(P1[0]-uy*6,P1[1]+ux*6);ctx.lineTo(P1[0]+uy*6,P1[1]-ux*6);ctx.fill()}
+ CV.map(v=>({p:tr(v),k:dgi(v)})).sort((x,y)=>x.p[2]-y.p[2]).forEach(o=>dot(ctx,o.p,o.k+1,COL[o.k],11))}
+// álgebra
+const GN=['s','t'],GEN=[[1,2,3,0],[0,2,1,3]],W={};
+(function(){const q=[ALL[0].join()];W[q[0]]='';for(let i=0;i<q.length;i++){const p=q[i].split(',').map(Number);GEN.forEach((g,gi)=>{const n=gp(p,g).join();if(!(n in W)){W[n]=W[q[i]]+GN[gi];q.push(n)}})}})();
+const SUP={2:'²',3:'³',4:'⁴',5:'⁵',6:'⁶'},wr=p=>W[p.join()],wd=p=>{const w=wr(p);return w?w.replace(/s+|t+/g,m=>(m[0]=='s'?'σ':'τ')+(m.length>1?SUP[m.length]||m.length:'')):'e'},nx=p=>{let c=0;for(let i=0;i<4;i++)for(let j=i+1;j<4;j++)if(p[i]>p[j])c++;return c},inv=p=>p.map((_,i)=>p.indexOf(i)),pw=(p,n)=>{let r=ALL[0];for(let i=0;i<n;i++)r=gp(r,p);return r},ord=p=>{let n=1;while(pw(p,n).join()!=ALL[0].join())n++;return n};
+const B=p=>`<b>${name(p)}</b>`,nw=p=>`${B(p)} <span style="color:var(--mut)">[${wd(p)}]</span>`,rE=()=>ALL[Math.floor(Math.random()*24)],rN=()=>ALL[1+Math.floor(Math.random()*23)];
+const ELS=ALL.map((p,i)=>`<option value="${i}">${name(p)}  [${wd(p)}]</option>`).join('');
+['#ex','#ey','#ea'].forEach(s=>$(s).innerHTML=ELS);$('#en').innerHTML=[1,2,3,4,5,6,7,8,9,10,11,12].map(n=>`<option>${n}</option>`).join('');$('#ex').value=5;$('#ey').value=13;$('#en').value=5;
+function r5(){const x=ALL[+$('#ex').value],y=ALL[+$('#ey').value],n=+$('#en').value;
+ $('#calc').innerHTML=`<div>x·y = ${nw(gp(x,y))} &nbsp; y·x = ${nw(gp(y,x))}</div><div>xⁿ = ${nw(pw(x,n))}</div><div>x⁻¹ = ${nw(inv(x))} &nbsp; orden de x: <b>${ord(x)}</b></div><div style="color:var(--mut)">Recuerda: en x·y actúa primero y.</div>`}
+['#ex','#ey','#en'].forEach(s=>$(s).onchange=r5);
+let EX=null,okc=0,tot=0;
+function genEx(){let t=$('#et').value;if(t=='mix')t=['op','pow','inv','ord','eq1','eq2','sq'][Math.floor(Math.random()*7)];let x=rN(),y=rE(),n=2+Math.floor(Math.random()*6),q,ans,sol,opts=null;
+ if(t=='op'){q=`Calcula ${B(x)} · ${B(y)}`;ans=gp(x,y);sol=`Actúa primero ${B(y)} y después ${B(x)}.`}
+ if(t=='pow'){q=`Calcula (${B(x)})<sup>${n}</sup>`;ans=pw(x,n);sol=`Multiplica ${B(x)} por sí misma ${n} veces; como su orden es ${ord(x)}, solo importa ${n} mod ${ord(x)}.`}
+ if(t=='inv'){q=`Calcula el inverso de ${B(x)}`;ans=inv(x);sol=`El inverso deshace la trenza: lleva cada número de vuelta a su sitio. Es ${B(ans)}.`}
+ if(t=='ord'){q=`¿Cuál es el orden de ${B(x)}? (cuántas veces hay que repetirla para volver a e)`;ans=ord(x);opts=[1,2,3,4];sol=`Su orden es ${ans}.`}
+ if(t=='eq1'){q=`Resuelve: ${B(x)} · z = ${B(y)}`;ans=gp(inv(x),y);sol=`Multiplica por ${B(inv(x))} (el inverso de x) por la izquierda: z = x⁻¹·y = ${B(ans)}.`}
+ if(t=='eq2'){q=`Resuelve: z · ${B(x)} = ${B(y)}`;ans=gp(y,inv(x));sol=`Multiplica por x⁻¹ por la derecha: z = y·x⁻¹ = ${B(ans)}.`}
+ if(t=='sq'){const z=rN();y=pw(z,2);q=`Encuentra un z tal que z² = ${B(y)}`;ans=z;sol=`Una solución es z = ${B(z)}. Puede haber otras: ¡búscalas!`}
+ EX={t,q,ans,sol,opts,y};$('#eq').innerHTML=`<div style="font-size:1.1rem">${q}</div>`;$('#ea').innerHTML=opts?opts.map(o=>`<option>${o}</option>`).join(''):ELS;$('#efb').innerHTML=''}
+$('#enew').onclick=genEx;$('#et').onchange=genEx;
+$('#ech').onclick=()=>{if(!EX)return;const v=$('#ea').value;let ok;if(EX.t=='ord')ok=+v==EX.ans;else if(EX.t=='sq')ok=pw(ALL[+v],2).join()==EX.y.join();else ok=ALL[+v].join()==EX.ans.join();tot++;if(ok)okc++;$('#efb').innerHTML=(ok?'<span class="ok">✅ ¡Correcto!</span>':'<span class="no">❌ Prueba otra vez o mira la solución.</span>')+` <span style="color:var(--mut);font-weight:400">(${okc}/${tot})</span>`};
+$('#esol').onclick=()=>{if(EX)$('#efb').innerHTML=`<span style="font-weight:400">💡 ${EX.sol}</span>`};
+$('#t24').innerHTML='<tr><th>Palabra</th><th>Permutación</th><th>Cruces</th><th>Orden</th><th>Inverso</th><th>Trenza</th></tr>'+[...ALL].sort((p,q)=>wr(p).length-wr(q).length).map(p=>`<tr><td>${wd(p)}</td><td><b>${name(p)}</b></td><td>${nx(p)}</td><td>${ord(p)}</td><td>${wd(inv(p))}</td><td>${mini(p)}</td></tr>`).join('');
+genEx();r5();
+// bucle
+function loop(now){stepV(now);if(cur==2)draw3(now);if(cur==3)draw4(now);if(!drag&&!VA&&!(cur==3&&pin))Vm=mul(rod([0,1,0],.003),Vm);requestAnimationFrame(loop)}
+const _go=go;go=function(i){_go(i);if(i==2)r3();if(i==3)r4();if(i==4)r5()};
+go(0);requestAnimationFrame(loop);
+</script></body></html>
